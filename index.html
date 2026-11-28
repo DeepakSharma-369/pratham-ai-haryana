@@ -1252,6 +1252,8 @@
       showView("homeView");
     })();
   </script>
-</body><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}</script>
-
+<script>setInterval(()=>{document.querySelectorAll('button').forEach(b=>{const p=b.parentElement;if(p&&p.children.length===4&&!p.dataset.ok&&[...p.children].every(x=>x.tagName==='BUTTON'&&x.innerText.length<35)){p.dataset.ok='1';const a=[...p.children];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.forEach(x=>p.appendChild(x))}})},200);</script>
+</body>
 </html>
+
+                                                                                                                                                                                                             
