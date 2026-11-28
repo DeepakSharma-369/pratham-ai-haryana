@@ -1,0 +1,15 @@
+{
+  "name": "PRATHAM AI v2.0",
+  "short_name": "PRATHAM AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#091024",
+  "theme_color": "#091024",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
