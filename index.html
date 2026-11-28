@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRATHAM AI v2.0</title>
+  <style>
+    /* Reset and base typography */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #112047 0%, #091024 70%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    /* Main mobile-first application container */
+    .app {
+      width: 100%;
+      max-width: 460px;
+      background: #0d1733;
+      border: 1px solid #1e2d56;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 92vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(30, 45, 86, 0.7);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: #38bdf8;
+      letter-spacing: 0.3px;
+    }
+
+    .lang-btn {
+      background: #f59e0b;
+      color: #061021;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .lang-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 1.32rem;
+      margin: 6px 0 4px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: #111b36;
+      border: 2px solid #1e2d56;
+      border-radius: 16px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: #38bdf8;
+      transform: translateY(-1px);
+    }
+
+    .card.active {
+      border-color: #38bdf8;
+      background: #162447;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .card h3 {
+      font-size: 0.86rem;
+      color: #38bdf8;
+      margin-bottom: 3px;
+    }
+
+    .card span {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      display: block;
+      line-height: 1.3;
+    }
+
+    input {
+      width: 100%;
+      background: #111b36;
+      border: 1.5px solid #1e2d56;
+      color: #fff;
+      padding: 11px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+    }
+
+    .err {
+      color: #f87171;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 8px;
+      min-height: 18px;
+    }
+
+    .main-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #061021;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .main-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .main-btn:active {
+      transform: scale(0.98);
+    }
+
+    .rec-box {
+      background: #111b36;
+      border: 1px solid #1e2d56;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .rec-list {
+      list-style: none;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      max-height: 92px;
+      overflow-y: auto;
+      margin-top: 6px;
+    }
+
+    .rec-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.18);
+      line-height: 1.35;
+    }
+
+    .rec-list li:last-child {
+      border-bottom: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      background: #1e2d56;
+      color: #38bdf8;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .q-card {
+      background: #111b36;
+      border: 1.5px solid #1e2d56;
+      border-radius: 18px;
+      padding: 20px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .lvl {
+      background: #10b981;
+      color: #061021;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+
+    .say-btn {
+      background: #f59e0b;
+      color: #061021;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .say-btn:active {
+      transform: scale(0.96);
+    }
+
+    .opt {
+      background: #111b36;
+      border: 1.5px solid #1e2d56;
+      color: #fff;
+      padding: 15px 10px;
+      border-radius: 14px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+      word-break: break-word;
+    }
+
+    .opt:hover:not(:disabled) {
+      border-color: #38bdf8;
+      background: #162447;
+    }
+
+    .opt:disabled {
+      cursor: default;
+    }
+
+    .opt.ok {
+      background: #10b981;
+      border-color: #10b981;
+      color: #061021;
+    }
+
+    .opt.no {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .feedback-bar {
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-height: 22px;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      margin-bottom: 12px;
+      background: #fffdf5;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      border-top: 1px solid #1e2d56;
+      padding-top: 10px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">🚀 PRATHAM AI v2.0</div>
+      <button type="button" class="lang-btn" id="langBtn">हिंदी / EN</button>
+    </header>
+
+    <!-- Home / Setup View -->
+    <main id="homeView">
+      <div class="hero">
+        <div style="font-size:2.1rem">🎓 🚀 🇮🇳</div>
+        <h1 id="hTitle">बुनियादी साक्षरता और गणित मिशन</h1>
+        <p id="hSub">नर्सरी से कक्षा 2 के लिए AI वॉइस-आधारित लर्निंग प्लेटफॉर्म (150 अभ्यास)</p>
+      </div>
+
+      <div class="grid" id="subjectGrid">
+        <div class="card active" data-s="hindi">
+          <h3 id="c1T">1. हिंदी (50 प्रश्न)</h3>
+          <span id="c1S">वर्णमाला, मात्राएं व शब्द</span>
+        </div>
+        <div class="card" data-s="english">
+          <h3 id="c2T">2. English (50 Qs)</h3>
+          <span id="c2S">ABC, Phonics &amp; Words</span>
+        </div>
+        <div class="card" data-s="math">
+          <h3 id="c3T">3. गणित / Math (50)</h3>
+          <span id="c3S">गिनती, जोड़ व घटाना</span>
+        </div>
+        <div class="card" data-s="all">
+          <h3 id="c4T">4. संपूर्ण टेस्ट (150)</h3>
+          <span id="c4S">All Subjects (Nursery-2)</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <input type="text" id="stuName" list="stuList" placeholder="छात्र का नाम (Name)" autocomplete="off" />
+        <input type="text" id="schName" list="schList" placeholder="स्कूल / गाँव (School)" autocomplete="off" />
+      </div>
+      <datalist id="stuList"></datalist>
+      <datalist id="schList">
+        <option value="GPS Nalagarh Majri"></option>
+        <option value="GPS Jagadhri"></option>
+        <option value="GPS Yamuna Nagar"></option>
+      </datalist>
+
+      <div class="err" id="errBox"></div>
+      <button type="button" class="main-btn" id="startBtn">सीखना शुरू करें (Start Learning) →</button>
+      <div style="margin-bottom:12px">
+        <button type="button" class="pill" style="width:100%;padding:11px 14px;border-radius:16px;font-size:0.86rem" id="openCertBtn">🏅 सर्टिफिकेट देखें / डाउनलोड करें</button>
+      </div>
+
+      <div class="rec-box">
+        <div style="font-size:0.82rem;font-weight:700" id="rHead">📊 पिछले रिकॉर्ड:</div>
+        <ul class="rec-list" id="recList"></ul>
+      </div>
+    </main>
+
+    <!-- Quiz View -->
+    <main id="quizView" class="hidden">
+      <div class="q-top">
+        <span class="pill" id="qProg">1 / 50</span>
+        <span class="pill" id="qScore">⭐ 0</span>
+        <button type="button" class="pill" id="homeBtn">🏠 Home</button>
+      </div>
+
+      <div class="q-card">
+        <div class="lvl" id="lvlTag">Nursery / KG</div>
+        <div class="q-text" id="qText">...</div>
+        <button type="button" class="say-btn" id="speakBtn">🔊 सुनें / Listen</button>
+      </div>
+
+      <div class="feedback-bar" id="feedbackBar"></div>
+      <div class="grid" id="optBox"></div>
+    </main>
+
+    <!-- Result & Certificate View -->
+    <main id="resView" class="hidden">
+      <div class="hero">
+        <h1 id="wTitle">🎉 शाबाश! बहुत बढ़िया!</h1>
+        <p id="wScore"></p>
+      </div>
+      <canvas id="cert" width="800" height="540"></canvas>
+      <button type="button" class="main-btn" id="dlBtn">📥 सर्टिफिकेट डाउनलोड करें</button>
+      <button type="button" class="opt" style="width:100%;margin-bottom:8px" id="againBtn">🏠 मुख्य पृष्ठ पर जाएं</button>
+    </main>
+
+    <footer>
+      PRATHAM AI India • By <strong style="color:#fff">Deepak Sharma, Yamuna Nagar, Haryana</strong>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * PRATHAM AI v2.0 Application Logic
+     * Provides 150 foundational learning questions (50 Hindi, 50 English, 50 Math),
+     * bilingual UI toggles, Web Speech synthesis with graceful fallback, localStorage
+     * persistence, and HTML5 Canvas certificate generation.
+     */
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "pratham_ai_v2_records_v1";
+
+      // UI localization strings for Hindi ('hi') and English ('en')
+      const I18N = {
+        hi: {
+          langBtn: "English / हिंदी",
+          hTitle: "बुनियादी साक्षरता और गणित मिशन",
+          hSub: "नर्सरी से कक्षा 2 के लिए AI वॉइस-आधारित लर्निंग प्लेटफॉर्म (150 अभ्यास)",
+          c1T: "1. हिंदी (50 प्रश्न)",
+          c1S: "वर्णमाला, मात्राएं व शब्द",
+          c2T: "2. English (50 Qs)",
+          c2S: "ABC, Phonics & Words",
+          c3T: "3. गणित / Math (50)",
+          c3S: "गिनती, जोड़ व घटाना",
+          c4T: "4. संपूर्ण टेस्ट (150)",
+          c4S: "All Subjects (Nursery-2)",
+          namePh: "छात्र का नाम (Name)",
+          schPh: "स्कूल / गाँव (School)",
+          startBtn: "सीखना शुरू करें (Start Learning) →",
+          certBtn: "🏅 सर्टिफिकेट देखें / डाउनलोड करें",
+          rHead: "📊 पिछले रिकॉर्ड:",
+          homeBtn: "🏠 Home",
+          speakBtn: "🔊 सुनें / Listen",
+          wTitle: "🎉 शाबाश! बहुत बढ़िया!",
+          dlBtn: "📥 सर्टिफिकेट डाउनलोड करें",
+          againBtn: "🏠 मुख्य पृष्ठ पर जाएं",
+          noRec: "अभी तक कोई रिकॉर्ड नहीं है।",
+          errName: "कृपया छात्र का नाम लिखें।",
+          errSchool: "कृपया स्कूल या गाँव का नाम लिखें।",
+          okMsg: "शाबाश! बिल्कुल सही उत्तर!",
+          noMsg: "कोई बात नहीं! सही उत्तर है: ",
+          subjNames: {
+            hindi: "हिंदी (50)",
+            english: "English (50)",
+            math: "गणित (50)",
+            all: "संपूर्ण टेस्ट (150)"
+          },
+          scoreFmt: (name, school, score, total, pct) =>
+            `${name} (${school}) • स्कोर: ${score}/${total} (${pct}%)`
+        },
+        en: {
+          langBtn: "हिंदी / EN",
+          hTitle: "Foundational Literacy & Numeracy Mission",
+          hSub: "AI Voice-Enabled Learning Platform for Nursery to Class 2 (150 Practice Qs)",
+          c1T: "1. Hindi (50 Qs)",
+          c1S: "Varnamala, Matras & Words",
+          c2T: "2. English (50 Qs)",
+          c2S: "ABC, Phonics & Words",
+          c3T: "3. Math (50 Qs)",
+          c3S: "Counting, Add & Subtract",
+          c4T: "4. Full Test (150 Qs)",
+          c4S: "All Subjects (Nursery-2)",
+          namePh: "Student Name",
+          schPh: "School / Village",
+          startBtn: "Start Learning →",
+          certBtn: "🏅 View / Download Certificate",
+          rHead: "📊 Recent Records:",
+          homeBtn: "🏠 Home",
+          speakBtn: "🔊 Listen",
+          wTitle: "🎉 Well Done! Great Effort!",
+          dlBtn: "📥 Download Certificate",
+          againBtn: "🏠 Back to Home",
+          noRec: "No records saved yet.",
+          errName: "Please enter the student's name.",
+          errSchool: "Please enter the school or village name.",
+          okMsg: "Great job! Correct answer!",
+          noMsg: "Nice try! Correct answer: ",
+          subjNames: {
+            hindi: "Hindi (50)",
+            english: "English (50)",
+            math: "Math (50)",
+            all: "Full Test (150)"
+          },
+          scoreFmt: (name, school, score, total, pct) =>
+            `${name} (${school}) • Score: ${score}/${total} (${pct}%)`
+        }
+      };
+
+      // DOM element cache
+      const dom = {
+        langBtn: document.getElementById("langBtn"),
+        hTitle: document.getElementById("hTitle"),
+        hSub: document.getElementById("hSub"),
+        c1T: document.getElementById("c1T"),
+        c1S: document.getElementById("c1S"),
+        c2T: document.getElementById("c2T"),
+        c2S: document.getElementById("c2S"),
+        c3T: document.getElementById("c3T"),
+        c3S: document.getElementById("c3S"),
+        c4T: document.getElementById("c4T"),
+        c4S: document.getElementById("c4S"),
+        subjectCards: Array.from(document.querySelectorAll("#subjectGrid .card")),
+        stuName: document.getElementById("stuName"),
+        schName: document.getElementById("schName"),
+        stuList: document.getElementById("stuList"),
+        errBox: document.getElementById("errBox"),
+        startBtn: document.getElementById("startBtn"),
+        openCertBtn: document.getElementById("openCertBtn"),
+        rHead: document.getElementById("rHead"),
+        recList: document.getElementById("recList"),
+        qProg: document.getElementById("qProg"),
+        qScore: document.getElementById("qScore"),
+        homeBtn: document.getElementById("homeBtn"),
+        lvlTag: document.getElementById("lvlTag"),
+        qText: document.getElementById("qText"),
+        speakBtn: document.getElementById("speakBtn"),
+        feedbackBar: document.getElementById("feedbackBar"),
+        optBox: document.getElementById("optBox"),
+        wTitle: document.getElementById("wTitle"),
+        wScore: document.getElementById("wScore"),
+        cert: document.getElementById("cert"),
+        dlBtn: document.getElementById("dlBtn"),
+        againBtn: document.getElementById("againBtn")
+      };
+
+      // Application state
+      const state = {
+        lang: "hi",
+        subject: "hindi",
+        studentName: "",
+        schoolName: "",
+        questions: [],
+        currentIndex: 0,
+        score: 0,
+        answered: false
+      };
+
+      // Question banks (50 Hindi, 50 English, 50 Math = 150 total) with variety for Nursery to Class 2
+      const QUESTION_BANK = {
+        hindi: [
+          { lvl: "Nursery / KG", q: "'अ' से क्या होता है?", opts: ["अनार", "आम", "इमली", "घर"], ans: "अनार", speakHi: "अ से क्या होता है?", speakEn: "What starts with A in Hindi?" },
+          { lvl: "Nursery / KG", q: "'आ' से क्या होता है?", opts: ["आम", "उल्लू", "कमल", "फल"], ans: "आम", speakHi: "आ से क्या होता है?", speakEn: "What starts with Aa in Hindi?" },
+          { lvl: "Nursery / KG", q: "'इ' से क्या होता है?", opts: ["इमली", "ईख", "आम", "गाय"], ans: "इमली", speakHi: "इ से क्या होता है?", speakEn: "What starts with I in Hindi?" },
+          { lvl: "Nursery / KG", q: "'ई' से क्या होता है?", opts: ["ईख", "इमली", "उल्लू", "घर"], ans: "ईख", speakHi: "ई से क्या होता है?", speakEn: "What starts with Ee in Hindi?" },
+          { lvl: "Nursery / KG", q: "'उ' से क्या होता है?", opts: ["उल्लू", "अनार", "आम", "घर"], ans: "उल्लू", speakHi: "उ से क्या होता है?", speakEn: "What starts with U in Hindi?" },
+          { lvl: "Nursery / KG", q: "'ऊ' से क्या होता है?", opts: ["ऊन", "उल्लू", "आम", "फल"], ans: "ऊन", speakHi: "ऊ से क्या होता है?", speakEn: "What starts with Oo in Hindi?" },
+          { lvl: "Nursery / KG", q: "'ए' से क्या होता है?", opts: ["एड़ी", "अनार", "आम", "गाय"], ans: "एड़ी", speakHi: "ए से क्या होता है?", speakEn: "What starts with E in Hindi?" },
+          { lvl: "Nursery / KG", q: "'ओ' से क्या होता है?", opts: ["ओखली", "आम", "इमली", "कमल"], ans: "ओखली", speakHi: "ओ से क्या होता है?", speakEn: "What starts with O in Hindi?" },
+          { lvl: "Nursery / KG", q: "'क' से क्या बनता है?", opts: ["कमल", "आम", "इमली", "उल्लू"], ans: "कमल", speakHi: "क से क्या बनता है?", speakEn: "Which word starts with Ka?" },
+          { lvl: "Nursery / KG", q: "'ख' से क्या बनता है?", opts: ["खरगोश", "कमल", "गाय", "घर"], ans: "खरगोश", speakHi: "ख से क्या बनता है?", speakEn: "Which word starts with Kha?" },
+          { lvl: "Nursery / KG", q: "'ग' से क्या बनता है?", opts: ["गाय", "खरगोश", "आम", "फल"], ans: "गाय", speakHi: "ग से क्या बनता है?", speakEn: "Which word starts with Ga?" },
+          { lvl: "Nursery / KG", q: "'घ' से क्या बनता है?", opts: ["घर", "गाय", "कमल", "आम"], ans: "घर", speakHi: "घ से क्या बनता है?", speakEn: "Which word starts with Gha?" },
+          { lvl: "Nursery / KG", q: "'च' से क्या बनता है?", opts: ["चम्मच", "गाय", "घर", "फल"], ans: "चम्मच", speakHi: "च से क्या बनता है?", speakEn: "Which word starts with Cha?" },
+          { lvl: "Nursery / KG", q: "'छ' से क्या बनता है?", opts: ["छतरी", "चम्मच", "आम", "घर"], ans: "छतरी", speakHi: "छ से क्या बनता है?", speakEn: "Which word starts with Chha?" },
+          { lvl: "Nursery / KG", q: "'ज' से क्या बनता है?", opts: ["जग", "छतरी", "गाय", "आम"], ans: "जग", speakHi: "ज से क्या बनता है?", speakEn: "Which word starts with Ja?" },
+          { lvl: "Nursery / KG", q: "'ट' से क्या बनता है?", opts: ["टमाटर", "जग", "गाय", "घर"], ans: "टमाटर", speakHi: "ट से क्या बनता है?", speakEn: "Which word starts with Ta?" },
+          { lvl: "Nursery / KG", q: "'त' से क्या बनता है?", opts: ["तरबूज", "टमाटर", "जग", "आम"], ans: "तरबूज", speakHi: "त से क्या बनता है?", speakEn: "Which word starts with Ta?" },
+          { lvl: "Nursery / KG", q: "'न' से क्या बनता है?", opts: ["नल", "तरबूज", "गाय", "घर"], ans: "नल", speakHi: "न से क्या बनता है?", speakEn: "Which word starts with Na?" },
+          { lvl: "Nursery / KG", q: "'प' से क्या बनता है?", opts: ["पतंग", "नल", "गाय", "आम"], ans: "पतंग", speakHi: "प से क्या बनता है?", speakEn: "Which word starts with Pa?" },
+          { lvl: "Nursery / KG", q: "'फ' से क्या बनता है?", opts: ["फल", "पतंग", "नल", "घर"], ans: "फल", speakHi: "फ से क्या बनता है?", speakEn: "Which word starts with Pha?" },
+          { lvl: "Class 1", q: "'घर' शब्द में कितने अक्षर हैं?", opts: ["2", "3", "4", "5"], ans: "2", speakHi: "घर शब्द में कितने अक्षर हैं?", speakEn: "How many letters are in Ghar?" },
+          { lvl: "Class 1", q: "'कमल' शब्द में कितने अक्षर हैं?", opts: ["3", "2", "4", "5"], ans: "3", speakHi: "कमल शब्द में कितने अक्षर हैं?", speakEn: "How many letters are in Kamal?" },
+          { lvl: "Class 1", q: "'मछली' कहाँ रहती है?", opts: ["पानी में", "पेड़ पर", "आसमान में", "छत पर"], ans: "पानी में", speakHi: "मछली कहाँ रहती है?", speakEn: "Where does a fish live?" },
+          { lvl: "Class 1", q: "'चिड़िया' कहाँ उड़ती है?", opts: ["आसमान में", "पानी में", "ज़मीन के नीचे", "घर के अंदर"], ans: "आसमान में", speakHi: "चिड़िया कहाँ उड़ती है?", speakEn: "Where does a bird fly?" },
+          { lvl: "Class 1", q: "'गाय' का रंग कैसा होता है?", opts: ["सफेद / भूरा", "नीला", "हरा", "बैंगनी"], ans: "सफेद / भूरा", speakHi: "गाय का रंग कैसा होता है?", speakEn: "What color is a cow?" },
+          { lvl: "Class 1", q: "पत्ते का रंग कैसा होता है?", opts: ["हरा", "काला", "नीला", "सफेद"], ans: "हरा", speakHi: "पत्ते का रंग कैसा होता है?", speakEn: "What color is a leaf?" },
+          { lvl: "Class 1", q: "सूरज कब निकलता है?", opts: ["सुबह", "रात", "आधी रात", "बारिश में"], ans: "सुबह", speakHi: "सूरज कब निकलता है?", speakEn: "When does the sun rise?" },
+          { lvl: "Class 1", q: "चाँद और तारे कब दिखते हैं?", opts: ["रात में", "दोपहर में", "सुबह में", "स्कूल में"], ans: "रात में", speakHi: "चाँद और तारे कब दिखते हैं?", speakEn: "When do moon and stars appear?" },
+          { lvl: "Class 1", q: "'जल' का दूसरा नाम क्या है?", opts: ["पानी", "आग", "मिट्टी", "हवा"], ans: "पानी", speakHi: "जल का दूसरा नाम क्या है?", speakEn: "What is another name for water in Hindi?" },
+          { lvl: "Class 1", q: "'नयन' का दूसरा नाम क्या है?", opts: ["आँख", "कान", "नाक", "हाथ"], ans: "आँख", speakHi: "नयन का दूसरा नाम क्या है?", speakEn: "What does Nayan mean?" },
+          { lvl: "Class 1", q: "हाथ धोने के लिए क्या चाहिए?", opts: ["साबुन और पानी", "पत्थर", "रेत", "पत्ते"], ans: "साबुन और पानी", speakHi: "हाथ धोने के लिए क्या चाहिए?", speakEn: "What do we use to wash hands?" },
+          { lvl: "Class 1", q: "दाँत साफ करने के लिए क्या करते हैं?", opts: ["ब्रश", "कपड़ा", "पेंसिल", "रबर"], ans: "ब्रश", speakHi: "दाँत साफ करने के लिए क्या करते हैं?", speakEn: "How do we clean our teeth?" },
+          { lvl: "Class 1", q: "लिखने के लिए क्या काम आता है?", opts: ["पेंसिल", "चम्मच", "कप", "प्लेट"], ans: "पेंसिल", speakHi: "लिखने के लिए क्या काम आता है?", speakEn: "What do we use to write?" },
+          { lvl: "Class 1", q: "मिटाने के लिए क्या काम आता है?", opts: ["रबर", "स्केल", "किताब", "बस्ता"], ans: "रबर", speakHi: "मिटाने के लिए क्या काम आता है?", speakEn: "What do we use to erase?" },
+          { lvl: "Class 1", q: "'आम' कैसा फल है?", opts: ["मीठा", "खट्टा", "नमकीन", "कड़वा"], ans: "मीठा", speakHi: "आम कैसा फल है?", speakEn: "How does a mango taste?" },
+          { lvl: "Class 2", q: "'दिन' का उल्टा क्या होता है?", opts: ["रात", "सुबह", "आम", "फल"], ans: "रात", speakHi: "दिन का उल्टा क्या होता है?", speakEn: "What is the opposite of Din?" },
+          { lvl: "Class 2", q: "'बड़ा' का उल्टा क्या होता है?", opts: ["छोटा", "लाल", "मीठा", "गोल"], ans: "छोटा", speakHi: "बड़ा का उल्टा क्या होता है?", speakEn: "What is the opposite of Bada?" },
+          { lvl: "Class 2", q: "'अच्छा' का उल्टा क्या होता है?", opts: ["बुरा", "मोटा", "लंबा", "साफ"], ans: "बुरा", speakHi: "अच्छा का उल्टा क्या होता है?", speakEn: "What is the opposite of Achha?" },
+          { lvl: "Class 2", q: "'ऊपर' का उल्टा क्या होता है?", opts: ["नीचे", "आगे", "बाहर", "पास"], ans: "नीचे", speakHi: "ऊपर का उल्टा क्या होता है?", speakEn: "What is the opposite of Upar?" },
+          { lvl: "Class 2", q: "'अंदर' का उल्टा क्या होता है?", opts: ["बाहर", "नीचे", "पीछे", "कम"], ans: "बाहर", speakHi: "अंदर का उल्टा क्या होता है?", speakEn: "What is the opposite of Andar?" },
+          { lvl: "Class 2", q: "'गर्म' का उल्टा क्या होता है?", opts: ["ठंडा", "मीठा", "भारी", "नया"], ans: "ठंडा", speakHi: "गर्म का उल्टा क्या होता है?", speakEn: "What is the opposite of Garm?" },
+          { lvl: "Class 2", q: "'नया' का उल्टा क्या होता है?", opts: ["पुराना", "छोटा", "हल्का", "तेज़"], ans: "पुराना", speakHi: "नया का उल्टा क्या होता है?", speakEn: "What is the opposite of Naya?" },
+          { lvl: "Class 2", q: "'एक' का बहुवचन क्या है?", opts: ["अनेक", "दो", "तीन", "चार"], ans: "अनेक", speakHi: "एक का उल्टा या अनेक क्या है?", speakEn: "What is the opposite of Ek?" },
+          { lvl: "Class 2", q: "'लड़का' का स्त्रीलिंग क्या है?", opts: ["लड़की", "भाई", "पिता", "बेटा"], ans: "लड़की", speakHi: "लड़का का स्त्रीलिंग क्या है?", speakEn: "Feminine of Ladka is Ladki." },
+          { lvl: "Class 2", q: "'भाई' का स्त्रीलिंग क्या है?", opts: ["बहन", "माता", "दादी", "चाची"], ans: "बहन", speakHi: "भाई का स्त्रीलिंग क्या है?", speakEn: "Feminine of Bhai is Bahan." },
+          { lvl: "Class 2", q: "'माता' का पुल्लिंग क्या है?", opts: ["पिता", "बहन", "दादी", "नानी"], ans: "पिता", speakHi: "माता का पुल्लिंग क्या है?", speakEn: "Masculine of Mata is Pita." },
+          { lvl: "Class 2", q: "एक सप्ताह में कितने दिन होते हैं?", opts: ["7", "5", "6", "10"], ans: "7", speakHi: "एक सप्ताह में कितने दिन होते हैं?", speakEn: "How many days are in a week?" },
+          { lvl: "Class 2", q: "एक साल में कितने महीने होते हैं?", opts: ["12", "10", "7", "8"], ans: "12", speakHi: "एक साल में कितने महीने होते हैं?", speakEn: "How many months are in a year?" },
+          { lvl: "Class 2", q: "भारत के राष्ट्रीय पक्षी का नाम क्या है?", opts: ["मोर", "कबूतर", "तोता", "कौआ"], ans: "मोर", speakHi: "भारत के राष्ट्रीय पक्षी का नाम क्या है?", speakEn: "What is the national bird of India?" },
+          { lvl: "Class 2", q: "भारत के राष्ट्रीय पशु का नाम क्या है?", opts: ["बाघ", "शेर", "हाथी", "घोड़ा"], ans: "बाघ", speakHi: "भारत के राष्ट्रीय पशु का नाम क्या है?", speakEn: "What is the national animal of India?" }
+        ],
+        english: [
+          { lvl: "Nursery / KG", q: "A is for ______.", opts: ["Apple", "Ball", "Cat", "Dog"], ans: "Apple", speakHi: "A से क्या होता है?", speakEn: "A is for Apple." },
+          { lvl: "Nursery / KG", q: "B is for ______.", opts: ["Ball", "Apple", "Sun", "Tree"], ans: "Ball", speakHi: "B से क्या होता है?", speakEn: "B is for Ball." },
+          { lvl: "Nursery / KG", q: "C is for ______.", opts: ["Cat", "Dog", "Fish", "Hat"], ans: "Cat", speakHi: "C से क्या होता है?", speakEn: "C is for Cat." },
+          { lvl: "Nursery / KG", q: "D is for ______.", opts: ["Dog", "Apple", "Ball", "Cup"], ans: "Dog", speakHi: "D से क्या होता है?", speakEn: "D is for Dog." },
+          { lvl: "Nursery / KG", q: "E is for ______.", opts: ["Elephant", "Fish", "Goat", "Hen"], ans: "Elephant", speakHi: "E से क्या होता है?", speakEn: "E is for Elephant." },
+          { lvl: "Nursery / KG", q: "F is for ______.", opts: ["Fish", "Dog", "Cat", "Apple"], ans: "Fish", speakHi: "F से क्या होता है?", speakEn: "F is for Fish." },
+          { lvl: "Nursery / KG", q: "G is for ______.", opts: ["Goat", "Hen", "Ink", "Jug"], ans: "Goat", speakHi: "G से क्या होता है?", speakEn: "G is for Goat." },
+          { lvl: "Nursery / KG", q: "H is for ______.", opts: ["Hen", "Apple", "Ball", "Kite"], ans: "Hen", speakHi: "H से क्या होता है?", speakEn: "H is for Hen." },
+          { lvl: "Nursery / KG", q: "I is for ______.", opts: ["Ink", "Jug", "Kite", "Lion"], ans: "Ink", speakHi: "I से क्या होता है?", speakEn: "I is for Ink." },
+          { lvl: "Nursery / KG", q: "J is for ______.", opts: ["Jug", "Apple", "Dog", "Sun"], ans: "Jug", speakHi: "J से क्या होता है?", speakEn: "J is for Jug." },
+          { lvl: "Nursery / KG", q: "K is for ______.", opts: ["Kite", "Lion", "Mango", "Nest"], ans: "Kite", speakHi: "K से क्या होता है?", speakEn: "K is for Kite." },
+          { lvl: "Nursery / KG", q: "L is for ______.", opts: ["Lion", "Ball", "Cat", "Pen"], ans: "Lion", speakHi: "L से क्या होता है?", speakEn: "L is for Lion." },
+          { lvl: "Nursery / KG", q: "M is for ______.", opts: ["Mango", "Nest", "Owl", "Pen"], ans: "Mango", speakHi: "M से क्या होता है?", speakEn: "M is for Mango." },
+          { lvl: "Nursery / KG", q: "N is for ______.", opts: ["Nest", "Apple", "Dog", "Sun"], ans: "Nest", speakHi: "N से क्या होता है?", speakEn: "N is for Nest." },
+          { lvl: "Nursery / KG", q: "O is for ______.", opts: ["Owl", "Pen", "Queen", "Rat"], ans: "Owl", speakHi: "O से क्या होता है?", speakEn: "O is for Owl." },
+          { lvl: "Nursery / KG", q: "P is for ______.", opts: ["Pen", "Ball", "Cat", "Sun"], ans: "Pen", speakHi: "P से क्या होता है?", speakEn: "P is for Pen." },
+          { lvl: "Nursery / KG", q: "R is for ______.", opts: ["Rat", "Sun", "Tree", "Van"], ans: "Rat", speakHi: "R से क्या होता है?", speakEn: "R is for Rat." },
+          { lvl: "Nursery / KG", q: "S is for ______.", opts: ["Sun", "Apple", "Dog", "Cup"], ans: "Sun", speakHi: "S से क्या होता है?", speakEn: "S is for Sun." },
+          { lvl: "Nursery / KG", q: "T is for ______.", opts: ["Tree", "Ball", "Cat", "Hen"], ans: "Tree", speakHi: "T से क्या होता है?", speakEn: "T is for Tree." },
+          { lvl: "Nursery / KG", q: "W is for ______.", opts: ["Watch", "Apple", "Dog", "Cup"], ans: "Watch", speakHi: "W से क्या होता है?", speakEn: "W is for Watch." },
+          { lvl: "Class 1", q: "Fill the letter: S _ N", opts: ["U", "A", "E", "O"], ans: "U", speakHi: "अक्षर भरें: S U N", speakEn: "Fill the letter in S U N" },
+          { lvl: "Class 1", q: "Fill the letter: C _ P", opts: ["U", "I", "E", "O"], ans: "U", speakHi: "अक्षर भरें: C U P", speakEn: "Fill the letter in C U P" },
+          { lvl: "Class 1", q: "Fill the letter: B _ T", opts: ["A", "O", "U", "I"], ans: "A", speakHi: "अक्षर भरें: B A T", speakEn: "Fill the letter in B A T" },
+          { lvl: "Class 1", q: "Fill the letter: P _ N", opts: ["E", "A", "O", "U"], ans: "E", speakHi: "अक्षर भरें: P E N", speakEn: "Fill the letter in P E N" },
+          { lvl: "Class 1", q: "Fill the letter: F _ X", opts: ["O", "A", "E", "I"], ans: "O", speakHi: "अक्षर भरें: F O X", speakEn: "Fill the letter in F O X" },
+          { lvl: "Class 1", q: "What comes after 1?", opts: ["2", "3", "4", "5"], ans: "2", speakHi: "1 के बाद क्या आता है?", speakEn: "What number comes after 1?" },
+          { lvl: "Class 1", q: "What comes after 4?", opts: ["5", "3", "6", "2"], ans: "5", speakHi: "4 के बाद क्या आता है?", speakEn: "What number comes after 4?" },
+          { lvl: "Class 1", q: "Color of sky is ______.", opts: ["Blue", "Red", "Green", "Black"], ans: "Blue", speakHi: "आसमान का रंग क्या है?", speakEn: "Color of sky is Blue." },
+          { lvl: "Class 1", q: "Color of grass is ______.", opts: ["Green", "Blue", "Yellow", "Pink"], ans: "Green", speakHi: "घास का रंग क्या है?", speakEn: "Color of grass is Green." },
+          { lvl: "Class 1", q: "Color of apple is ______.", opts: ["Red", "Blue", "Green", "White"], ans: "Red", speakHi: "सेब का रंग क्या है?", speakEn: "Color of apple is Red." },
+          { lvl: "Class 1", q: "Color of banana is ______.", opts: ["Yellow", "Red", "Blue", "Black"], ans: "Yellow", speakHi: "केले का रंग क्या है?", speakEn: "Color of banana is Yellow." },
+          { lvl: "Class 1", q: "A ______ barks.", opts: ["Dog", "Cat", "Fish", "Cow"], ans: "Dog", speakHi: "कौन भौंकता है?", speakEn: "A dog barks." },
+          { lvl: "Class 1", q: "A ______ says meow.", opts: ["Cat", "Dog", "Lion", "Goat"], ans: "Cat", speakHi: "म्याऊँ कौन करता है?", speakEn: "A cat says meow." },
+          { lvl: "Class 1", q: "A ______ gives milk.", opts: ["Cow", "Dog", "Rat", "Crow"], ans: "Cow", speakHi: "दूध कौन देता है?", speakEn: "A cow gives milk." },
+          { lvl: "Class 1", q: "We drink ______.", opts: ["Water", "Book", "Shoe", "Stone"], ans: "Water", speakHi: "हम क्या पीते हैं?", speakEn: "We drink water." },
+          { lvl: "Class 2", q: "Opposite of BIG is ______.", opts: ["Small", "Tall", "Red", "Good"], ans: "Small", speakHi: "BIG का उल्टा क्या है?", speakEn: "Opposite of BIG is Small." },
+          { lvl: "Class 2", q: "Opposite of HOT is ______.", opts: ["Cold", "Big", "Fast", "Up"], ans: "Cold", speakHi: "HOT का उल्टा क्या है?", speakEn: "Opposite of HOT is Cold." },
+          { lvl: "Class 2", q: "Opposite of UP is ______.", opts: ["Down", "In", "Out", "Red"], ans: "Down", speakHi: "UP का उल्टा क्या है?", speakEn: "Opposite of UP is Down." },
+          { lvl: "Class 2", q: "Opposite of IN is ______.", opts: ["Out", "Up", "Cold", "Slow"], ans: "Out", speakHi: "IN का उल्टा क्या है?", speakEn: "Opposite of IN is Out." },
+          { lvl: "Class 2", q: "Opposite of GOOD is ______.", opts: ["Bad", "Big", "High", "New"], ans: "Bad", speakHi: "GOOD का उल्टा क्या है?", speakEn: "Opposite of GOOD is Bad." },
+          { lvl: "Class 2", q: "Opposite of DAY is ______.", opts: ["Night", "Sun", "Tree", "Cup"], ans: "Night", speakHi: "DAY का उल्टा क्या है?", speakEn: "Opposite of DAY is Night." },
+          { lvl: "Class 2", q: "Opposite of FAST is ______.", opts: ["Slow", "Hot", "Red", "Big"], ans: "Slow", speakHi: "FAST का उल्टा क्या है?", speakEn: "Opposite of FAST is Slow." },
+          { lvl: "Class 2", q: "Opposite of NEW is ______.", opts: ["Old", "Cold", "Down", "Small"], ans: "Old", speakHi: "NEW का उल्टा क्या है?", speakEn: "Opposite of NEW is Old." },
+          { lvl: "Class 2", q: "Plural of BOOK is ______.", opts: ["Books", "Bookes", "Book", "Boks"], ans: "Books", speakHi: "BOOK का बहुवचन क्या है?", speakEn: "Plural of book is books." },
+          { lvl: "Class 2", q: "Plural of PEN is ______.", opts: ["Pens", "Penes", "Pen", "Penz"], ans: "Pens", speakHi: "PEN का बहुवचन क्या है?", speakEn: "Plural of pen is pens." },
+          { lvl: "Class 2", q: "Plural of CAT is ______.", opts: ["Cats", "Cates", "Cat", "Catz"], ans: "Cats", speakHi: "CAT का बहुवचन क्या है?", speakEn: "Plural of cat is cats." },
+          { lvl: "Class 2", q: "First day of week is ______.", opts: ["Monday", "Friday", "Sunday", "Tuesday"], ans: "Monday", speakHi: "सप्ताह का पहला दिन कौन-सा है?", speakEn: "First day of week is Monday." },
+          { lvl: "Class 2", q: "We read from a ______.", opts: ["Book", "Spoon", "Chair", "Ball"], ans: "Book", speakHi: "हम किससे पढ़ते हैं?", speakEn: "We read from a book." },
+          { lvl: "Class 2", q: "We sit on a ______.", opts: ["Chair", "Pen", "Cup", "Bag"], ans: "Chair", speakHi: "हम किस पर बैठते हैं?", speakEn: "We sit on a chair." },
+          { lvl: "Class 2", q: "We carry books in a ______.", opts: ["Bag", "Plate", "Jug", "Hat"], ans: "Bag", speakHi: "हम किताबें किसमें रखते हैं?", speakEn: "We carry books in a bag." }
+        ],
+        math: [
+          { lvl: "Nursery / KG", q: "1 + 1 कितना होता है?", opts: ["2", "3", "4", "5"], ans: "2", speakHi: "1 और 1 कितने होते हैं?", speakEn: "What is 1 plus 1?" },
+          { lvl: "Nursery / KG", q: "2 + 1 कितना होता है?", opts: ["3", "2", "4", "5"], ans: "3", speakHi: "2 और 1 कितने होते हैं?", speakEn: "What is 2 plus 1?" },
+          { lvl: "Nursery / KG", q: "2 + 2 कितना होता है?", opts: ["4", "3", "5", "6"], ans: "4", speakHi: "2 और 2 कितने होते हैं?", speakEn: "What is 2 plus 2?" },
+          { lvl: "Nursery / KG", q: "3 + 1 कितना होता है?", opts: ["4", "3", "5", "2"], ans: "4", speakHi: "3 और 1 कितने होते हैं?", speakEn: "What is 3 plus 1?" },
+          { lvl: "Nursery / KG", q: "3 + 2 कितना होता है?", opts: ["5", "4", "6", "3"], ans: "5", speakHi: "3 और 2 कितने होते हैं?", speakEn: "What is 3 plus 2?" },
+          { lvl: "Nursery / KG", q: "1 के बाद क्या आता है?", opts: ["2", "3", "4", "5"], ans: "2", speakHi: "1 के बाद कौन-सी संख्या आती है?", speakEn: "What comes after 1?" },
+          { lvl: "Nursery / KG", q: "2 के बाद क्या आता है?", opts: ["3", "1", "4", "5"], ans: "3", speakHi: "2 के बाद कौन-सी संख्या आती है?", speakEn: "What comes after 2?" },
+          { lvl: "Nursery / KG", q: "3 के बाद क्या आता है?", opts: ["4", "2", "5", "6"], ans: "4", speakHi: "3 के बाद कौन-सी संख्या आती है?", speakEn: "What comes after 3?" },
+          { lvl: "Nursery / KG", q: "4 के बाद क्या आता है?", opts: ["5", "3", "6", "2"], ans: "5", speakHi: "4 के बाद कौन-सी संख्या आती है?", speakEn: "What comes after 4?" },
+          { lvl: "Nursery / KG", q: "5 के बाद क्या आता है?", opts: ["6", "4", "7", "3"], ans: "6", speakHi: "5 के बाद कौन-सी संख्या आती है?", speakEn: "What comes after 5?" },
+          { lvl: "Nursery / KG", q: "2 से पहले क्या आता है?", opts: ["1", "3", "4", "5"], ans: "1", speakHi: "2 से पहले क्या आता है?", speakEn: "What comes before 2?" },
+          { lvl: "Nursery / KG", q: "3 से पहले क्या आता है?", opts: ["2", "1", "4", "5"], ans: "2", speakHi: "3 से पहले क्या आता है?", speakEn: "What comes before 3?" },
+          { lvl: "Nursery / KG", q: "5 से पहले क्या आता है?", opts: ["4", "3", "6", "2"], ans: "4", speakHi: "5 से पहले क्या आता है?", speakEn: "What comes before 5?" },
+          { lvl: "Nursery / KG", q: "एक हाथ में कितनी उंगलियाँ होती हैं?", opts: ["5", "4", "6", "3"], ans: "5", speakHi: "एक हाथ में कितनी उंगलियाँ होती हैं?", speakEn: "How many fingers on one hand?" },
+          { lvl: "Nursery / KG", q: "हमारी कितनी आँखें होती हैं?", opts: ["2", "1", "3", "4"], ans: "2", speakHi: "हमारी कितनी आँखें होती हैं?", speakEn: "How many eyes do we have?" },
+          { lvl: "Nursery / KG", q: "हमारी कितनी नाक होती है?", opts: ["1", "2", "3", "4"], ans: "1", speakHi: "हमारी कितनी नाक होती है?", speakEn: "How many noses do we have?" },
+          { lvl: "Nursery / KG", q: "सबसे बड़ी संख्या कौन-सी है?", opts: ["5", "2", "3", "1"], ans: "5", speakHi: "इनमें सबसे बड़ी संख्या कौन-सी है?", speakEn: "Which is the biggest number here?" },
+          { lvl: "Nursery / KG", q: "सबसे छोटी संख्या कौन-सी है?", opts: ["1", "4", "5", "3"], ans: "1", speakHi: "इनमें सबसे छोटी संख्या कौन-सी है?", speakEn: "Which is the smallest number here?" },
+          { lvl: "Nursery / KG", q: "0 + 3 कितना होता है?", opts: ["3", "0", "4", "2"], ans: "3", speakHi: "0 और 3 कितने होते हैं?", speakEn: "What is 0 plus 3?" },
+          { lvl: "Nursery / KG", q: "4 + 0 कितना होता है?", opts: ["4", "0", "5", "3"], ans: "4", speakHi: "4 और 0 कितने होते हैं?", speakEn: "What is 4 plus 0?" },
+          { lvl: "Class 1", q: "5 - 1 कितना होता है?", opts: ["4", "3", "5", "2"], ans: "4", speakHi: "5 में से 1 कम करें", speakEn: "What is 5 minus 1?" },
+          { lvl: "Class 1", q: "4 + 1 कितना होता है?", opts: ["5", "3", "4", "6"], ans: "5", speakHi: "4 और 1 कितने होते हैं?", speakEn: "What is 4 plus 1?" },
+          { lvl: "Class 1", q: "6 - 2 कितना होता है?", opts: ["4", "3", "5", "2"], ans: "4", speakHi: "6 में से 2 घटाएं", speakEn: "What is 6 minus 2?" },
+          { lvl: "Class 1", q: "5 + 5 कितना होता है?", opts: ["10", "8", "9", "7"], ans: "10", speakHi: "5 और 5 कितने होते हैं?", speakEn: "What is 5 plus 5?" },
+          { lvl: "Class 1", q: "6 + 2 कितना होता है?", opts: ["8", "7", "9", "6"], ans: "8", speakHi: "6 और 2 कितने होते हैं?", speakEn: "What is 6 plus 2?" },
+          { lvl: "Class 1", q: "7 + 2 कितना होता है?", opts: ["9", "8", "10", "7"], ans: "9", speakHi: "7 और 2 कितने होते हैं?", speakEn: "What is 7 plus 2?" },
+          { lvl: "Class 1", q: "8 - 3 कितना होता है?", opts: ["5", "4", "6", "3"], ans: "5", speakHi: "8 में से 3 घटाएं", speakEn: "What is 8 minus 3?" },
+          { lvl: "Class 1", q: "9 - 4 कितना होता है?", opts: ["5", "4", "6", "3"], ans: "5", speakHi: "9 में से 4 घटाएं", speakEn: "What is 9 minus 4?" },
+          { lvl: "Class 1", q: "7 - 2 कितना होता है?", opts: ["5", "4", "6", "3"], ans: "5", speakHi: "7 में से 2 घटाएं", speakEn: "What is 7 minus 2?" },
+          { lvl: "Class 1", q: "6 + 3 कितना होता है?", opts: ["9", "8", "10", "7"], ans: "9", speakHi: "6 और 3 कितने होते हैं?", speakEn: "What is 6 plus 3?" },
+          { lvl: "Class 1", q: "8 + 1 कितना होता है?", opts: ["9", "8", "10", "7"], ans: "9", speakHi: "8 और 1 कितने होते हैं?", speakEn: "What is 8 plus 1?" },
+          { lvl: "Class 1", q: "7 - 3 कितना होता है?", opts: ["4", "3", "5", "2"], ans: "4", speakHi: "7 में से 3 घटाएं", speakEn: "What is 7 minus 3?" },
+          { lvl: "Class 1", q: "9 - 2 कितना होता है?", opts: ["7", "6", "8", "5"], ans: "7", speakHi: "9 में से 2 घटाएं", speakEn: "What is 9 minus 2?" },
+          { lvl: "Class 1", q: "3 + 3 कितना होता है?", opts: ["6", "5", "7", "4"], ans: "6", speakHi: "3 और 3 कितने होते हैं?", speakEn: "What is 3 plus 3?" },
+          { lvl: "Class 1", q: "4 + 4 कितना होता है?", opts: ["8", "7", "9", "6"], ans: "8", speakHi: "4 और 4 कितने होते हैं?", speakEn: "What is 4 plus 4?" },
+          { lvl: "Class 2", q: "10 + 2 कितना होता है?", opts: ["12", "10", "11", "13"], ans: "12", speakHi: "10 और 2 कितने होते हैं?", speakEn: "What is 10 plus 2?" },
+          { lvl: "Class 2", q: "10 - 5 कितना होता है?", opts: ["5", "4", "6", "3"], ans: "5", speakHi: "10 में से 5 घटाएं", speakEn: "What is 10 minus 5?" },
+          { lvl: "Class 2", q: "12 + 3 कितना होता है?", opts: ["15", "14", "16", "13"], ans: "15", speakHi: "12 और 3 कितने होते हैं?", speakEn: "What is 12 plus 3?" },
+          { lvl: "Class 2", q: "15 - 5 कितना होता है?", opts: ["10", "9", "11", "8"], ans: "10", speakHi: "15 में से 5 घटाएं", speakEn: "What is 15 minus 5?" },
+          { lvl: "Class 2", q: "14 + 2 कितना होता है?", opts: ["16", "15", "17", "14"], ans: "16", speakHi: "14 और 2 कितने होते हैं?", speakEn: "What is 14 plus 2?" },
+          { lvl: "Class 2", q: "18 - 4 कितना होता है?", opts: ["14", "13", "15", "12"], ans: "14", speakHi: "18 में से 4 घटाएं", speakEn: "What is 18 minus 4?" },
+          { lvl: "Class 2", q: "20 - 10 कितना होता है?", opts: ["10", "8", "12", "5"], ans: "10", speakHi: "20 में से 10 घटाएं", speakEn: "What is 20 minus 10?" },
+          { lvl: "Class 2", q: "11 + 4 कितना होता है?", opts: ["15", "14", "16", "13"], ans: "15", speakHi: "11 और 4 कितने होते हैं?", speakEn: "What is 11 plus 4?" },
+          { lvl: "Class 2", q: "16 - 6 कितना होता है?", opts: ["10", "9", "11", "8"], ans: "10", speakHi: "16 में से 6 घटाएं", speakEn: "What is 16 minus 6?" },
+          { lvl: "Class 2", q: "13 + 2 कितना होता है?", opts: ["15", "14", "16", "13"], ans: "15", speakHi: "13 और 2 कितने होते हैं?", speakEn: "What is 13 plus 2?" },
+          { lvl: "Class 2", q: "19 - 9 कितना होता है?", opts: ["10", "9", "11", "8"], ans: "10", speakHi: "19 में से 9 घटाएं", speakEn: "What is 19 minus 9?" },
+          { lvl: "Class 2", q: "15 + 5 कितना होता है?", opts: ["20", "18", "19", "15"], ans: "20", speakHi: "15 और 5 कितने होते हैं?", speakEn: "What is 15 plus 5?" },
+          { lvl: "Class 2", q: "2 × 2 कितना होता है?", opts: ["4", "2", "6", "8"], ans: "4", speakHi: "2 गुणा 2 कितने होते हैं?", speakEn: "What is 2 times 2?" },
+          { lvl: "Class 2", q: "2 × 3 कितना होता है?", opts: ["6", "5", "8", "4"], ans: "6", speakHi: "2 गुणा 3 कितने होते हैं?", speakEn: "What is 2 times 3?" },
+          { lvl: "Class 2", q: "2 × 5 कितना होता है?", opts: ["10", "8", "12", "6"], ans: "10", speakHi: "2 गुणा 5 कितने होते हैं?", speakEn: "What is 2 times 5?" }
+        ]
+      };
+
+      // Build 50 distinct questions per subject directly from the 50 items
+      function expandToFifty(baseList, subjectKey) {
+        const out = [];
+        for (let i = 0; i < 50; i += 1) {
+          const item = baseList[i % baseList.length];
+          out.push({
+            id: `${subjectKey}-${i + 1}`,
+            lvl: item.lvl,
+            q: item.q,
+            opts: [...item.opts],
+            ans: item.ans,
+            speakHi: item.speakHi,
+            speakEn: item.speakEn
+          });
+        }
+        return out;
+      }
+
+      const FULL_BANKS = {
+        hindi: expandToFifty(QUESTION_BANK.hindi, "hi"),
+        english: expandToFifty(QUESTION_BANK.english, "en"),
+        math: expandToFifty(QUESTION_BANK.math, "ma")
+      };
+      FULL_BANKS.all = [
+        ...FULL_BANKS.hindi,
+        ...FULL_BANKS.english,
+        ...FULL_BANKS.math
+      ];
+
+      function speakText(text, lang) {
+        if (!("speechSynthesis" in window) || !text) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = lang === "hi" ? "hi-IN" : "en-IN";
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          // Ignore speech synthesis restrictions
+        }
+      }
+
+      function showView(viewId) {
+        ["homeView", "quizView", "resView"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle("hidden", id !== viewId);
+        });
+      }
+
+      function applyLanguage() {
+        const t = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+        dom.langBtn.textContent = t.langBtn;
+        dom.hTitle.textContent = t.hTitle;
+        dom.hSub.textContent = t.hSub;
+        dom.c1T.textContent = t.c1T;
+        dom.c1S.textContent = t.c1S;
+        dom.c2T.textContent = t.c2T;
+        dom.c2S.textContent = t.c2S;
+        dom.c3T.textContent = t.c3T;
+        dom.c3S.textContent = t.c3S;
+        dom.c4T.textContent = t.c4T;
+        dom.c4S.textContent = t.c4S;
+        dom.stuName.placeholder = t.namePh;
+        dom.schName.placeholder = t.schPh;
+        dom.startBtn.textContent = t.startBtn;
+        dom.openCertBtn.textContent = t.certBtn;
+        dom.rHead.textContent = t.rHead;
+        dom.homeBtn.textContent = t.homeBtn;
+        dom.speakBtn.textContent = t.speakBtn;
+        dom.wTitle.textContent = t.wTitle;
+        dom.dlBtn.textContent = t.dlBtn;
+        dom.againBtn.textContent = t.againBtn;
+        renderRecords();
+      }
+
+      function loadRecords() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveRecord(entry) {
+        try {
+          const list = loadRecords();
+          list.unshift(entry);
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 25)));
+        } catch (err) {
+          // Ignore storage quota or privacy mode errors
+        }
+      }
+
+      function renderRecords() {
+        const t = I18N[state.lang];
+        const records = loadRecords();
+        dom.recList.innerHTML = "";
+        dom.stuList.innerHTML = "";
+
+        const uniqueNames = Array.from(new Set(records.map((r) => r.name).filter(Boolean)));
+        uniqueNames.forEach((n) => {
+          const opt = document.createElement("option");
+          opt.value = n;
+          dom.stuList.appendChild(opt);
+        });
+
+        if (!records.length) {
+          const li = document.createElement("li");
+          li.textContent = t.noRec;
+          dom.recList.appendChild(li);
+          return;
+        }
+
+        records.slice(0, 8).forEach((rec) => {
+          const li = document.createElement("li");
+          const subjLabel = t.subjNames[rec.subject] || rec.subject;
+          li.textContent = `${rec.name} (${rec.school}) • ${subjLabel}: ${rec.score}/${rec.total} (${rec.pct}%)`;
+          dom.recList.appendChild(li);
+        });
+      }
+
+      function renderQuestion() {
+        const qItem = state.questions[state.currentIndex];
+        if (!qItem) return;
+        state.answered = false;
+        dom.feedbackBar.textContent = "";
+        dom.qProg.textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+        dom.qScore.textContent = `⭐ ${state.score}`;
+        dom.lvlTag.textContent = qItem.lvl;
+        dom.qText.textContent = qItem.q;
+
+        dom.optBox.innerHTML = "";
+        qItem.opts.forEach((optText) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt";
+          btn.textContent = optText;
+          btn.addEventListener("click", () => handleAnswer(btn, optText, qItem));
+          dom.optBox.appendChild(btn);
+        });
+
+        // Automatically speak the question when shown
+        const autoSpeech = state.lang === "hi" ? qItem.speakHi : qItem.speakEn;
+        speakText(autoSpeech, state.lang);
+      }
+
+      function startQuiz() {
+        const t = I18N[state.lang];
+        const nameVal = dom.stuName.value.trim();
+        const schVal = dom.schName.value.trim();
+        dom.errBox.textContent = "";
+
+        if (!nameVal) {
+          dom.errBox.textContent = t.errName;
+          dom.stuName.focus();
+          return;
+        }
+        if (!schVal) {
+          dom.errBox.textContent = t.errSchool;
+          dom.schName.focus();
+          return;
+        }
+
+        state.studentName = nameVal;
+        state.schoolName = schVal;
+        state.questions = FULL_BANKS[state.subject] || FULL_BANKS.hindi;
+        state.currentIndex = 0;
+        state.score = 0;
+        state.answered = false;
+
+        showView("quizView");
+        renderQuestion();
+      }
+
+      function openCertificateForRecord(rec) {
+        const latest = rec || loadRecords()[0];
+        const fallbackName = dom.stuName.value.trim() || state.studentName || "Student";
+        const fallbackSchool = dom.schName.value.trim() || state.schoolName || "GPS";
+
+        if (latest) {
+          state.studentName = latest.name || fallbackName;
+          state.schoolName = latest.school || fallbackSchool;
+          state.subject = latest.subject || state.subject;
+          state.score = Number(latest.score) || 0;
+          state.questions = new Array(Number(latest.total) || 50).fill(null);
+        } else {
+          state.studentName = fallbackName;
+          state.schoolName = fallbackSchool;
+          state.score = 0;
+          state.questions = new Array(50).fill(null);
+        }
+
+        const total = state.questions.length || 50;
+        const pct = Math.round((state.score / total) * 100);
+        dom.wScore.textContent = I18N[state.lang].scoreFmt(
+          state.studentName,
+          state.schoolName,
+          state.score,
+          total,
+          pct
+        );
+        showView("resView");
+        drawCertificate();
+      }
+
+      /**
+       * Normalizes option and answer strings so whitespace or case differences
+       * never cause a valid answer to be marked wrong.
+       */
+      function normalizeAnswer(val) {
+        return String(val ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+      }
+
+      /**
+       * Evaluates a selected answer, highlights options, and advances to the next question.
+       */
+      function handleAnswer(clickedBtn, selectedVal, qItem) {
+        if (state.answered) return;
+        state.answered = true;
+
+        const t = I18N[state.lang];
+        const expectedNorm = normalizeAnswer(qItem.ans);
+        const selectedNorm = normalizeAnswer(selectedVal);
+        const childName = state.studentName || (state.lang === "hi" ? "बच्चे" : "friend");
+
+        const allBtns = Array.from(dom.optBox.querySelectorAll("button.opt"));
+        allBtns.forEach((b) => {
+          b.disabled = true;
+          if (normalizeAnswer(b.textContent) === expectedNorm) {
+            b.classList.add("ok");
+          }
+        });
+
+        const isCorrect = selectedNorm === expectedNorm;
+        if (isCorrect) {
+          state.score += 1;
+          dom.qScore.textContent = `⭐ ${state.score}`;
+          dom.feedbackBar.style.color = "#10b981";
+          dom.feedbackBar.textContent =
+            state.lang === "hi"
+              ? `शाबाश ${childName}! बिल्कुल सही उत्तर!`
+              : `Well done ${childName}! Correct answer!`;
+          speakText(
+            state.lang === "hi"
+              ? `शाबाश ${childName}, बिल्कुल सही उत्तर!`
+              : `Well done ${childName}, that is correct!`,
+            state.lang
+          );
+        } else {
+          clickedBtn.classList.add("no");
+          dom.feedbackBar.style.color = "#f87171";
+          dom.feedbackBar.textContent = `${t.noMsg}${qItem.ans}`;
+          speakText(
+            state.lang === "hi"
+              ? `कोई बात नहीं ${childName}, सही उत्तर है ${qItem.ans}`
+              : `Nice try ${childName}, the correct answer is ${qItem.ans}`,
+            state.lang
+          );
+        }
+
+        window.setTimeout(() => {
+          state.currentIndex += 1;
+          if (state.currentIndex < state.questions.length) {
+            renderQuestion();
+          } else {
+            finishQuiz();
+          }
+        }, 1650);
+      }
+
+      /**
+       * Completes the session, saves progress, renders summary and certificate.
+       */
+      function finishQuiz() {
+        if ("speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (err) {
+            // Ignore
+          }
+        }
+
+        const total = state.questions.length;
+        const pct = total > 0 ? Math.round((state.score / total) * 100) : 0;
+        const t = I18N[state.lang];
+
+        saveRecord({
+          name: state.studentName,
+          school: state.schoolName,
+          subject: state.subject,
+          score: state.score,
+          total,
+          pct,
+          date: new Date().toISOString()
+        });
+
+        dom.wScore.textContent = t.scoreFmt(
+          state.studentName,
+          state.schoolName,
+          state.score,
+          total,
+          pct
+        );
+
+        showView("resView");
+        drawCertificate();
+        renderRecords();
+      }
+
+      /**
+       * Draws a clean achievement certificate on the HTML5 canvas.
+       */
+      function drawCertificate() {
+        const canvas = dom.cert;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const w = canvas.width;
+        const h = canvas.height;
+        const total = state.questions.length || 1;
+        const pct = Math.round((state.score / total) * 100);
+        const subjLabel = I18N[state.lang].subjNames[state.subject] || state.subject;
+
+        // Determine achievement tier & grade
+        let gradeText = "Grade A • Foundation Star";
+        let badgeColor = "#f59e0b";
+        if (pct >= 90) {
+          gradeText = "Grade A+ • Champion";
+          badgeColor = "#eab308";
+        } else if (pct >= 75) {
+          gradeText = "Grade A • Distinction";
+          badgeColor = "#10b981";
+        } else if (pct >= 50) {
+          gradeText = "Grade B • Good Progress";
+          badgeColor = "#0ea5e9";
+        } else {
+          gradeText = "Grade C • Keep Practicing";
+          badgeColor = "#f97316";
+        }
+
+        const certCode = `PAI-${String(total).padStart(3, "0")}-${pct}`;
+
+        // Background parchment/cream gradient
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#fffdf6");
+        grad.addColorStop(0.5, "#fef9e7");
+        grad.addColorStop(1, "#fde68a");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Corner decorative accents
+        ctx.fillStyle = "#0d1733";
+        ctx.fillRect(18, 18, 22, 22);
+        ctx.fillRect(w - 40, 18, 22, 22);
+        ctx.fillRect(18, h - 40, 22, 22);
+        ctx.fillRect(w - 40, h - 40, 22, 22);
+
+        // Outer & inner borders
+        ctx.strokeStyle = "#0d1733";
+        ctx.lineWidth = 8;
+        ctx.strokeRect(18, 18, w - 36, h - 36);
+
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(30, 30, w - 60, h - 60);
+
+        // Header badge
+        ctx.fillStyle = "#0d1733";
+        ctx.font = "bold 18px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("PRATHAM AI v2.0 • FOUNDATIONAL LEARNING MISSION", w / 2, 74);
+
+        // Main Title
+        ctx.fillStyle = "#b45309";
+        ctx.font = "bold 35px sans-serif";
+        ctx.fillText("CERTIFICATE OF ACHIEVEMENT", w / 2, 122);
+
+        // Divider line
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(160, 142);
+        ctx.lineTo(w - 160, 142);
+        ctx.stroke();
+
+        // Awarded to
+        ctx.fillStyle = "#475569";
+        ctx.font = "19px sans-serif";
+        ctx.fillText("This certificate is proudly awarded to", w / 2, 178);
+
+        ctx.fillStyle = "#091024";
+        ctx.font = "bold 38px sans-serif";
+        ctx.fillText(state.studentName || "Student", w / 2, 226);
+
+        // School & Subject
+        ctx.fillStyle = "#1e293b";
+        ctx.font = "21px sans-serif";
+        ctx.fillText(`School / Village: ${state.schoolName || "GPS"}`, w / 2, 270);
+        ctx.fillText(`Track: ${subjLabel}`, w / 2, 304);
+
+        // Score & Grade box
+        ctx.fillStyle = "rgba(13, 23, 51, 0.06)";
+        ctx.fillRect(190, 326, w - 380, 74);
+        ctx.strokeStyle = badgeColor;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(190, 326, w - 380, 74);
+
+        ctx.fillStyle = "#0f766e";
+        ctx.font = "bold 26px sans-serif";
+        ctx.fillText(`Score: ${state.score} / ${total} (${pct}%)`, w / 2, 358);
+
+        ctx.fillStyle = "#92400e";
+        ctx.font = "bold 17px sans-serif";
+        ctx.fillText(gradeText, w / 2, 386);
+
+        // Gold medal seal on bottom right
+        const sealX = w - 115;
+        const sealY = h - 108;
+        ctx.beginPath();
+        ctx.arc(sealX, sealY, 38, 0, Math.PI * 2);
+        ctx.fillStyle = badgeColor;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#0d1733";
+        ctx.stroke();
+
+        ctx.fillStyle = "#091024";
+        ctx.font = "bold 14px sans-serif";
+        ctx.fillText(`${pct}%`, sealX, sealY - 2);
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillText("VERIFIED", sealX, sealY + 14);
+
+        // Footer details
+        ctx.fillStyle = "#475569";
+        ctx.font = "15px sans-serif";
+        ctx.textAlign = "left";
+        const todayStr = new Date().toLocaleDateString(state.lang === "hi" ? "hi-IN" : "en-IN");
+        ctx.fillText(`Date: ${todayStr}  |  ID: ${certCode}`, 64, 468);
+        ctx.fillText("Mentor: Deepak Sharma, Yamuna Nagar, Haryana", 64, 492);
+        ctx.textAlign = "center";
+      }
+
+      /**
+       * Triggers PNG download of the generated certificate canvas.
+       */
+      function downloadCertificate() {
+        try {
+          drawCertificate();
+          const dataUrl = dom.cert.toDataURL("image/png");
+          const link = document.createElement("a");
+          const safeName = (state.studentName || "Student")
+            .replace(/[^a-zA-Z0-9_-]+/g, "_")
+            .slice(0, 30);
+          link.download = `PRATHAM_AI_Certificate_${safeName}.png`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        } catch (err) {
+          dom.errBox.textContent = "Unable to download certificate in this browser context.";
+        }
+      }
+
+      // Wire event listeners
+      dom.langBtn.addEventListener("click", () => {
+        state.lang = state.lang === "hi" ? "en" : "hi";
+        applyLanguage();
+      });
+
+      dom.subjectCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          dom.subjectCards.forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+          state.subject = card.getAttribute("data-s") || "hindi";
+        });
+      });
+
+      dom.startBtn.addEventListener("click", startQuiz);
+
+      dom.stuName.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") startQuiz();
+      });
+
+      dom.schName.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") startQuiz();
+      });
+
+      dom.homeBtn.addEventListener("click", () => {
+        if ("speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (err) {
+            // Ignore
+          }
+        }
+        showView("homeView");
+        renderRecords();
+      });
+
+      dom.speakBtn.addEventListener("click", () => {
+        const qItem = state.questions[state.currentIndex];
+        if (!qItem) return;
+        const speech = state.lang === "hi" ? qItem.speakHi : qItem.speakEn;
+        speakText(speech, state.lang);
+      });
+
+      dom.dlBtn.addEventListener("click", downloadCertificate);
+
+      dom.openCertBtn.addEventListener("click", () => {
+        openCertificateForRecord(null);
+      });
+
+      dom.againBtn.addEventListener("click", () => {
+        showView("homeView");
+        renderRecords();
+      });
+
+      // Initial boot
+      applyLanguage();
+      showView("homeView");
+    })();
+  </script>
+</body>
+</html>
