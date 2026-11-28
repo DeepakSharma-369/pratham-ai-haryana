@@ -3,17 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PRATHAM AI v2.0</title><link rel="manifest" href="manifest.json" />
-
+  <title>PRATHAM AI v2.0</title>
   <style>
-    /* Reset and base typography */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
     }
-
     body {
       background: radial-gradient(circle at top, #112047 0%, #091024 70%);
       color: #f8fafc;
@@ -23,8 +20,6 @@
       align-items: center;
       padding: 12px;
     }
-
-    /* Main mobile-first application container */
     .app {
       width: 100%;
       max-width: 460px;
@@ -38,7 +33,6 @@
       justify-content: space-between;
       min-height: 92vh;
     }
-
     header {
       display: flex;
       justify-content: space-between;
@@ -47,14 +41,12 @@
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(30, 45, 86, 0.7);
     }
-
     .brand {
       font-weight: 800;
       font-size: 1.12rem;
       color: #38bdf8;
       letter-spacing: 0.3px;
     }
-
     .lang-btn {
       background: #f59e0b;
       color: #061021;
@@ -64,42 +56,16 @@
       font-weight: 800;
       font-size: 0.82rem;
       cursor: pointer;
-      transition: transform 0.15s ease, filter 0.15s ease;
     }
-
-    .lang-btn:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .lang-btn:active {
-      transform: scale(0.97);
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: 1.32rem;
-      margin: 6px 0 4px;
-      line-height: 1.3;
-    }
-
-    .hero p {
-      font-size: 0.82rem;
-      color: #94a3b8;
-      line-height: 1.4;
-    }
-
+    .hero { text-align: center; margin-bottom: 14px; }
+    .hero h1 { font-size: 1.32rem; margin: 6px 0 4px; line-height: 1.3; }
+    .hero p { font-size: 0.82rem; color: #94a3b8; line-height: 1.4; }
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 12px;
     }
-
     .card {
       background: #111b36;
       border: 2px solid #1e2d56;
@@ -107,33 +73,14 @@
       padding: 12px;
       cursor: pointer;
       text-align: left;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
     }
-
-    .card:hover {
-      border-color: #38bdf8;
-      transform: translateY(-1px);
-    }
-
     .card.active {
       border-color: #38bdf8;
       background: #162447;
       box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
     }
-
-    .card h3 {
-      font-size: 0.86rem;
-      color: #38bdf8;
-      margin-bottom: 3px;
-    }
-
-    .card span {
-      font-size: 0.74rem;
-      color: #cbd5e1;
-      display: block;
-      line-height: 1.3;
-    }
-
+    .card h3 { font-size: 0.86rem; color: #38bdf8; margin-bottom: 3px; }
+    .card span { font-size: 0.74rem; color: #cbd5e1; display: block; line-height: 1.3; }
     input {
       width: 100%;
       background: #111b36;
@@ -144,13 +91,8 @@
       font-size: 0.85rem;
       text-align: center;
       outline: none;
-      transition: border-color 0.15s ease;
     }
-
-    input:focus {
-      border-color: #38bdf8;
-    }
-
+    input:focus { border-color: #38bdf8; }
     .err {
       color: #f87171;
       font-size: 0.82rem;
@@ -159,7 +101,6 @@
       margin-bottom: 8px;
       min-height: 18px;
     }
-
     .main-btn {
       width: 100%;
       background: linear-gradient(135deg, #38bdf8, #0ea5e9);
@@ -171,18 +112,7 @@
       font-weight: 800;
       cursor: pointer;
       margin-bottom: 14px;
-      transition: transform 0.15s ease, filter 0.15s ease;
     }
-
-    .main-btn:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-
-    .main-btn:active {
-      transform: scale(0.98);
-    }
-
     .rec-box {
       background: #111b36;
       border: 1px solid #1e2d56;
@@ -190,7 +120,6 @@
       padding: 12px;
       margin-bottom: 12px;
     }
-
     .rec-list {
       list-style: none;
       font-size: 0.78rem;
@@ -199,21 +128,13 @@
       overflow-y: auto;
       margin-top: 6px;
     }
-
     .rec-list li {
       padding: 5px 0;
       border-bottom: 1px dashed rgba(148, 163, 184, 0.18);
       line-height: 1.35;
     }
-
-    .rec-list li:last-child {
-      border-bottom: none;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
+    .rec-list li:last-child { border-bottom: none; }
+    .hidden { display: none !important; }
     .q-top {
       display: flex;
       justify-content: space-between;
@@ -221,7 +142,6 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-
     .pill {
       background: #1e2d56;
       color: #38bdf8;
@@ -232,7 +152,6 @@
       border: none;
       cursor: pointer;
     }
-
     .q-card {
       background: #111b36;
       border: 1.5px solid #1e2d56;
@@ -241,7 +160,6 @@
       text-align: center;
       margin-bottom: 14px;
     }
-
     .lvl {
       background: #10b981;
       color: #061021;
@@ -252,7 +170,6 @@
       display: inline-block;
       margin-bottom: 10px;
     }
-
     .q-text {
       font-size: 1.24rem;
       font-weight: 700;
@@ -260,7 +177,6 @@
       margin-bottom: 14px;
       word-break: break-word;
     }
-
     .say-btn {
       background: #f59e0b;
       color: #061021;
@@ -270,13 +186,7 @@
       font-weight: 800;
       font-size: 0.84rem;
       cursor: pointer;
-      transition: transform 0.15s ease;
     }
-
-    .say-btn:active {
-      transform: scale(0.96);
-    }
-
     .opt {
       background: #111b36;
       border: 1.5px solid #1e2d56;
@@ -286,31 +196,11 @@
       font-size: 1.02rem;
       font-weight: 700;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
       word-break: break-word;
     }
-
-    .opt:hover:not(:disabled) {
-      border-color: #38bdf8;
-      background: #162447;
-    }
-
-    .opt:disabled {
-      cursor: default;
-    }
-
-    .opt.ok {
-      background: #10b981;
-      border-color: #10b981;
-      color: #061021;
-    }
-
-    .opt.no {
-      background: #ef4444;
-      border-color: #ef4444;
-      color: #ffffff;
-    }
-
+    .opt:disabled { cursor: default; }
+    .opt.ok { background: #10b981; border-color: #10b981; color: #061021; }
+    .opt.no { background: #ef4444; border-color: #ef4444; color: #ffffff; }
     .feedback-bar {
       text-align: center;
       font-size: 0.86rem;
@@ -319,7 +209,6 @@
       margin-bottom: 10px;
       color: #38bdf8;
     }
-
     canvas {
       width: 100%;
       height: auto;
@@ -328,7 +217,6 @@
       margin-bottom: 12px;
       background: #fffdf5;
     }
-
     footer {
       text-align: center;
       font-size: 0.75rem;
@@ -346,7 +234,6 @@
       <button type="button" class="lang-btn" id="langBtn">हिंदी / EN</button>
     </header>
 
-    <!-- Home / Setup View -->
     <main id="homeView">
       <div class="hero">
         <div style="font-size:2.1rem">🎓 🚀 🇮🇳</div>
@@ -396,7 +283,6 @@
       </div>
     </main>
 
-    <!-- Quiz View -->
     <main id="quizView" class="hidden">
       <div class="q-top">
         <span class="pill" id="qProg">1 / 50</span>
@@ -414,7 +300,6 @@
       <div class="grid" id="optBox"></div>
     </main>
 
-    <!-- Result & Certificate View -->
     <main id="resView" class="hidden">
       <div class="hero">
         <h1 id="wTitle">🎉 शाबाश! बहुत बढ़िया!</h1>
@@ -431,18 +316,11 @@
   </div>
 
   <script>
-    /**
-     * PRATHAM AI v2.0 Application Logic
-     * Provides 150 foundational learning questions (50 Hindi, 50 English, 50 Math),
-     * bilingual UI toggles, Web Speech synthesis with graceful fallback, localStorage
-     * persistence, and HTML5 Canvas certificate generation.
-     */
     (function () {
       "use strict";
 
       const STORAGE_KEY = "pratham_ai_v2_records_v1";
 
-      // UI localization strings for Hindi ('hi') and English ('en')
       const I18N = {
         hi: {
           langBtn: "English / हिंदी",
@@ -478,7 +356,7 @@
             all: "संपूर्ण टेस्ट (150)"
           },
           scoreFmt: (name, school, score, total, pct) =>
-            `${name} (${school}) • स्कोर: ${score}/${total} (${pct}%)`
+            name + " (" + school + ") • स्कोर: " + score + "/" + total + " (" + pct + "%)"
         },
         en: {
           langBtn: "हिंदी / EN",
@@ -514,11 +392,10 @@
             all: "Full Test (150)"
           },
           scoreFmt: (name, school, score, total, pct) =>
-            `${name} (${school}) • Score: ${score}/${total} (${pct}%)`
+            name + " (" + school + ") • Score: " + score + "/" + total + " (" + pct + "%)"
         }
       };
 
-      // DOM element cache
       const dom = {
         langBtn: document.getElementById("langBtn"),
         hTitle: document.getElementById("hTitle"),
@@ -555,7 +432,6 @@
         againBtn: document.getElementById("againBtn")
       };
 
-      // Application state
       const state = {
         lang: "hi",
         subject: "hindi",
@@ -567,7 +443,6 @@
         answered: false
       };
 
-      // Question banks (50 Hindi, 50 English, 50 Math = 150 total) with variety for Nursery to Class 2
       const QUESTION_BANK = {
         hindi: [
           { lvl: "Nursery / KG", q: "'अ' से क्या होता है?", opts: ["अनार", "आम", "इमली", "घर"], ans: "अनार", speakHi: "अ से क्या होता है?", speakEn: "What starts with A in Hindi?" },
@@ -727,16 +602,26 @@
         ]
       };
 
-      // Build 50 distinct questions per subject directly from the 50 items
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
       function expandToFifty(baseList, subjectKey) {
         const out = [];
         for (let i = 0; i < 50; i += 1) {
           const item = baseList[i % baseList.length];
           out.push({
-            id: `${subjectKey}-${i + 1}`,
+            id: subjectKey + "-" + (i + 1),
             lvl: item.lvl,
             q: item.q,
-            opts: [...item.opts],
+            opts: shuffleArray(item.opts),
             ans: item.ans,
             speakHi: item.speakHi,
             speakEn: item.speakEn
@@ -750,11 +635,7 @@
         english: expandToFifty(QUESTION_BANK.english, "en"),
         math: expandToFifty(QUESTION_BANK.math, "ma")
       };
-      FULL_BANKS.all = [
-        ...FULL_BANKS.hindi,
-        ...FULL_BANKS.english,
-        ...FULL_BANKS.math
-      ];
+      FULL_BANKS.all = [...FULL_BANKS.hindi, ...FULL_BANKS.english, ...FULL_BANKS.math];
 
       function speakText(text, lang) {
         if (!("speechSynthesis" in window) || !text) return;
@@ -764,9 +645,7 @@
           utter.lang = lang === "hi" ? "hi-IN" : "en-IN";
           utter.rate = 0.92;
           window.speechSynthesis.speak(utter);
-        } catch (err) {
-          // Ignore speech synthesis restrictions
-        }
+        } catch (err) {}
       }
 
       function showView(viewId) {
@@ -818,9 +697,7 @@
           const list = loadRecords();
           list.unshift(entry);
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 25)));
-        } catch (err) {
-          // Ignore storage quota or privacy mode errors
-        }
+        } catch (err) {}
       }
 
       function renderRecords() {
@@ -846,7 +723,7 @@
         records.slice(0, 8).forEach((rec) => {
           const li = document.createElement("li");
           const subjLabel = t.subjNames[rec.subject] || rec.subject;
-          li.textContent = `${rec.name} (${rec.school}) • ${subjLabel}: ${rec.score}/${rec.total} (${rec.pct}%)`;
+          li.textContent = rec.name + " (" + rec.school + ") • " + subjLabel + ": " + rec.score + "/" + rec.total + " (" + rec.pct + "%)";
           dom.recList.appendChild(li);
         });
       }
@@ -856,13 +733,14 @@
         if (!qItem) return;
         state.answered = false;
         dom.feedbackBar.textContent = "";
-        dom.qProg.textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
-        dom.qScore.textContent = `⭐ ${state.score}`;
+        dom.qProg.textContent = (state.currentIndex + 1) + " / " + state.questions.length;
+        dom.qScore.textContent = "⭐ " + state.score;
         dom.lvlTag.textContent = qItem.lvl;
         dom.qText.textContent = qItem.q;
 
         dom.optBox.innerHTML = "";
-        qItem.opts.forEach((optText) => {
+        const shuffledOpts = shuffleArray(qItem.opts);
+        shuffledOpts.forEach((optText) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "opt";
@@ -871,7 +749,6 @@
           dom.optBox.appendChild(btn);
         });
 
-        // Automatically speak the question when shown
         const autoSpeech = state.lang === "hi" ? qItem.speakHi : qItem.speakEn;
         speakText(autoSpeech, state.lang);
       }
@@ -895,7 +772,8 @@
 
         state.studentName = nameVal;
         state.schoolName = schVal;
-        state.questions = FULL_BANKS[state.subject] || FULL_BANKS.hindi;
+        const rawQuestions = FULL_BANKS[state.subject] || FULL_BANKS.hindi;
+        state.questions = shuffleArray(rawQuestions);
         state.currentIndex = 0;
         state.score = 0;
         state.answered = false;
@@ -924,28 +802,15 @@
 
         const total = state.questions.length || 50;
         const pct = Math.round((state.score / total) * 100);
-        dom.wScore.textContent = I18N[state.lang].scoreFmt(
-          state.studentName,
-          state.schoolName,
-          state.score,
-          total,
-          pct
-        );
+        dom.wScore.textContent = I18N[state.lang].scoreFmt(state.studentName, state.schoolName, state.score, total, pct);
         showView("resView");
         drawCertificate();
       }
 
-      /**
-       * Normalizes option and answer strings so whitespace or case differences
-       * never cause a valid answer to be marked wrong.
-       */
       function normalizeAnswer(val) {
-        return String(val ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+        return String(val ?? "").replace(/s+/g, " ").trim().toLowerCase();
       }
 
-      /**
-       * Evaluates a selected answer, highlights options, and advances to the next question.
-       */
       function handleAnswer(clickedBtn, selectedVal, qItem) {
         if (state.answered) return;
         state.answered = true;
@@ -966,26 +831,26 @@
         const isCorrect = selectedNorm === expectedNorm;
         if (isCorrect) {
           state.score += 1;
-          dom.qScore.textContent = `⭐ ${state.score}`;
+          dom.qScore.textContent = "⭐ " + state.score;
           dom.feedbackBar.style.color = "#10b981";
           dom.feedbackBar.textContent =
             state.lang === "hi"
-              ? `शाबाश ${childName}! बिल्कुल सही उत्तर!`
-              : `Well done ${childName}! Correct answer!`;
+              ? "शाबाश " + childName + "! बिल्कुल सही उत्तर!"
+              : "Well done " + childName + "! Correct answer!";
           speakText(
             state.lang === "hi"
-              ? `शाबाश ${childName}, बिल्कुल सही उत्तर!`
-              : `Well done ${childName}, that is correct!`,
+              ? "शाबाश " + childName + ", बिल्कुल सही उत्तर!"
+              : "Well done " + childName + ", that is correct!",
             state.lang
           );
         } else {
           clickedBtn.classList.add("no");
           dom.feedbackBar.style.color = "#f87171";
-          dom.feedbackBar.textContent = `${t.noMsg}${qItem.ans}`;
+          dom.feedbackBar.textContent = t.noMsg + qItem.ans;
           speakText(
             state.lang === "hi"
-              ? `कोई बात नहीं ${childName}, सही उत्तर है ${qItem.ans}`
-              : `Nice try ${childName}, the correct answer is ${qItem.ans}`,
+              ? "कोई बात नहीं " + childName + ", सही उत्तर है " + qItem.ans
+              : "Nice try " + childName + ", the correct answer is " + qItem.ans,
             state.lang
           );
         }
@@ -1000,16 +865,9 @@
         }, 1650);
       }
 
-      /**
-       * Completes the session, saves progress, renders summary and certificate.
-       */
       function finishQuiz() {
         if ("speechSynthesis" in window) {
-          try {
-            window.speechSynthesis.cancel();
-          } catch (err) {
-            // Ignore
-          }
+          try { window.speechSynthesis.cancel(); } catch (err) {}
         }
 
         const total = state.questions.length;
@@ -1026,22 +884,12 @@
           date: new Date().toISOString()
         });
 
-        dom.wScore.textContent = t.scoreFmt(
-          state.studentName,
-          state.schoolName,
-          state.score,
-          total,
-          pct
-        );
-
+        dom.wScore.textContent = t.scoreFmt(state.studentName, state.schoolName, state.score, total, pct);
         showView("resView");
         drawCertificate();
         renderRecords();
       }
 
-      /**
-       * Draws a clean achievement certificate on the HTML5 canvas.
-       */
       function drawCertificate() {
         const canvas = dom.cert;
         const ctx = canvas.getContext("2d");
@@ -1053,26 +901,15 @@
         const pct = Math.round((state.score / total) * 100);
         const subjLabel = I18N[state.lang].subjNames[state.subject] || state.subject;
 
-        // Determine achievement tier & grade
         let gradeText = "Grade A • Foundation Star";
         let badgeColor = "#f59e0b";
-        if (pct >= 90) {
-          gradeText = "Grade A+ • Champion";
-          badgeColor = "#eab308";
-        } else if (pct >= 75) {
-          gradeText = "Grade A • Distinction";
-          badgeColor = "#10b981";
-        } else if (pct >= 50) {
-          gradeText = "Grade B • Good Progress";
-          badgeColor = "#0ea5e9";
-        } else {
-          gradeText = "Grade C • Keep Practicing";
-          badgeColor = "#f97316";
-        }
+        if (pct >= 90) { gradeText = "Grade A+ • Champion"; badgeColor = "#eab308"; }
+        else if (pct >= 75) { gradeText = "Grade A • Distinction"; badgeColor = "#10b981"; }
+        else if (pct >= 50) { gradeText = "Grade B • Good Progress"; badgeColor = "#0ea5e9"; }
+        else { gradeText = "Grade C • Keep Practicing"; badgeColor = "#f97316"; }
 
-        const certCode = `PAI-${String(total).padStart(3, "0")}-${pct}`;
+        const certCode = "PAI-" + String(total).padStart(3, "0") + "-" + pct;
 
-        // Background parchment/cream gradient
         const grad = ctx.createLinearGradient(0, 0, w, h);
         grad.addColorStop(0, "#fffdf6");
         grad.addColorStop(0.5, "#fef9e7");
@@ -1080,14 +917,12 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
-        // Corner decorative accents
         ctx.fillStyle = "#0d1733";
         ctx.fillRect(18, 18, 22, 22);
         ctx.fillRect(w - 40, 18, 22, 22);
         ctx.fillRect(18, h - 40, 22, 22);
         ctx.fillRect(w - 40, h - 40, 22, 22);
 
-        // Outer & inner borders
         ctx.strokeStyle = "#0d1733";
         ctx.lineWidth = 8;
         ctx.strokeRect(18, 18, w - 36, h - 36);
@@ -1096,18 +931,15 @@
         ctx.lineWidth = 3;
         ctx.strokeRect(30, 30, w - 60, h - 60);
 
-        // Header badge
         ctx.fillStyle = "#0d1733";
         ctx.font = "bold 18px sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("PRATHAM AI v2.0 • FOUNDATIONAL LEARNING MISSION", w / 2, 74);
 
-        // Main Title
         ctx.fillStyle = "#b45309";
         ctx.font = "bold 35px sans-serif";
         ctx.fillText("CERTIFICATE OF ACHIEVEMENT", w / 2, 122);
 
-        // Divider line
         ctx.strokeStyle = "#d97706";
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -1115,7 +947,6 @@
         ctx.lineTo(w - 160, 142);
         ctx.stroke();
 
-        // Awarded to
         ctx.fillStyle = "#475569";
         ctx.font = "19px sans-serif";
         ctx.fillText("This certificate is proudly awarded to", w / 2, 178);
@@ -1124,13 +955,11 @@
         ctx.font = "bold 38px sans-serif";
         ctx.fillText(state.studentName || "Student", w / 2, 226);
 
-        // School & Subject
         ctx.fillStyle = "#1e293b";
         ctx.font = "21px sans-serif";
-        ctx.fillText(`School / Village: ${state.schoolName || "GPS"}`, w / 2, 270);
-        ctx.fillText(`Track: ${subjLabel}`, w / 2, 304);
+        ctx.fillText("School / Village: " + (state.schoolName || "GPS"), w / 2, 270);
+        ctx.fillText("Track: " + subjLabel, w / 2, 304);
 
-        // Score & Grade box
         ctx.fillStyle = "rgba(13, 23, 51, 0.06)";
         ctx.fillRect(190, 326, w - 380, 74);
         ctx.strokeStyle = badgeColor;
@@ -1139,13 +968,12 @@
 
         ctx.fillStyle = "#0f766e";
         ctx.font = "bold 26px sans-serif";
-        ctx.fillText(`Score: ${state.score} / ${total} (${pct}%)`, w / 2, 358);
+        ctx.fillText("Score: " + state.score + " / " + total + " (" + pct + "%)", w / 2, 358);
 
         ctx.fillStyle = "#92400e";
         ctx.font = "bold 17px sans-serif";
         ctx.fillText(gradeText, w / 2, 386);
 
-        // Gold medal seal on bottom right
         const sealX = w - 115;
         const sealY = h - 108;
         ctx.beginPath();
@@ -1158,32 +986,26 @@
 
         ctx.fillStyle = "#091024";
         ctx.font = "bold 14px sans-serif";
-        ctx.fillText(`${pct}%`, sealX, sealY - 2);
+        ctx.fillText(pct + "%", sealX, sealY - 2);
         ctx.font = "bold 11px sans-serif";
         ctx.fillText("VERIFIED", sealX, sealY + 14);
 
-        // Footer details
         ctx.fillStyle = "#475569";
         ctx.font = "15px sans-serif";
         ctx.textAlign = "left";
         const todayStr = new Date().toLocaleDateString(state.lang === "hi" ? "hi-IN" : "en-IN");
-        ctx.fillText(`Date: ${todayStr}  |  ID: ${certCode}`, 64, 468);
+        ctx.fillText("Date: " + todayStr + "  |  ID: " + certCode, 64, 468);
         ctx.fillText("Mentor: Deepak Sharma, Yamuna Nagar, Haryana", 64, 492);
         ctx.textAlign = "center";
       }
 
-      /**
-       * Triggers PNG download of the generated certificate canvas.
-       */
       function downloadCertificate() {
         try {
           drawCertificate();
           const dataUrl = dom.cert.toDataURL("image/png");
           const link = document.createElement("a");
-          const safeName = (state.studentName || "Student")
-            .replace(/[^a-zA-Z0-9_-]+/g, "_")
-            .slice(0, 30);
-          link.download = `PRATHAM_AI_Certificate_${safeName}.png`;
+          const safeName = (state.studentName || "Student").replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 30);
+          link.download = "PRATHAM_AI_Certificate_" + safeName + ".png";
           link.href = dataUrl;
           document.body.appendChild(link);
           link.click();
@@ -1193,7 +1015,6 @@
         }
       }
 
-      // Wire event listeners
       dom.langBtn.addEventListener("click", () => {
         state.lang = state.lang === "hi" ? "en" : "hi";
         applyLanguage();
@@ -1208,22 +1029,12 @@
       });
 
       dom.startBtn.addEventListener("click", startQuiz);
-
-      dom.stuName.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") startQuiz();
-      });
-
-      dom.schName.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") startQuiz();
-      });
+      dom.stuName.addEventListener("keydown", (e) => { if (e.key === "Enter") startQuiz(); });
+      dom.schName.addEventListener("keydown", (e) => { if (e.key === "Enter") startQuiz(); });
 
       dom.homeBtn.addEventListener("click", () => {
         if ("speechSynthesis" in window) {
-          try {
-            window.speechSynthesis.cancel();
-          } catch (err) {
-            // Ignore
-          }
+          try { window.speechSynthesis.cancel(); } catch (err) {}
         }
         showView("homeView");
         renderRecords();
@@ -1237,23 +1048,12 @@
       });
 
       dom.dlBtn.addEventListener("click", downloadCertificate);
+      dom.openCertBtn.addEventListener("click", () => openCertificateForRecord(null));
+      dom.againBtn.addEventListener("click", () => { showView("homeView"); renderRecords(); });
 
-      dom.openCertBtn.addEventListener("click", () => {
-        openCertificateForRecord(null);
-      });
-
-      dom.againBtn.addEventListener("click", () => {
-        showView("homeView");
-        renderRecords();
-      });
-
-      // Initial boot
       applyLanguage();
       showView("homeView");
     })();
   </script>
-<script>setInterval(()=>{document.querySelectorAll('button').forEach(b=>{const p=b.parentElement;if(p&&p.children.length===4&&!p.dataset.ok&&[...p.children].every(x=>x.tagName==='BUTTON'&&x.innerText.length<35)){p.dataset.ok='1';const a=[...p.children];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.forEach(x=>p.appendChild(x))}})},200);</script>
 </body>
-</html>
-
-                                                                                                                                                                                                             
+      </html>
