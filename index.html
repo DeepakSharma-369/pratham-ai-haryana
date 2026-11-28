@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PRATHAM AI v2.0</title>
+  <title>PRATHAM AI v2.0</title><link rel="manifest" href="manifest.json" />
+
   <style>
     /* Reset and base typography */
     * {
@@ -1251,5 +1252,6 @@
       showView("homeView");
     })();
   </script>
-</body>
+</body><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}</script>
+
 </html>
